@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, print-scale: 1">
+    <title>Simulador de Crédito Personal | Sistema de Amortización</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Encabezado Institucional -->
+        <div class="header-banking">
+            <div class="logo-area">
+                <div class="bank-icon">FC</div>
+                <h1>SIMULADOR DE CRÉDITO PERSONAL</h1>
+            </div>
+            <p class="subtitle">Sistema de Amortización Constante | Cálculo con Saldos Insolutos e IVA</p>
+        </div>
+
+        <!-- Seccion de Datos del Cliente y Parametros -->
+        <div class="form-section">
+            <div class="section-title">
+                <span class="section-number">01</span>
+                <h2>DATOS DEL CLIENTE Y PARÁMETROS FINANCIEROS</h2>
+            </div>
+            
+            <form id="credit-form">
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="cliente">NOMBRE COMPLETO DEL CLIENTE</label>
+                        <input type="text" id="cliente" name="cliente" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="monto">MONTO DEL CRÉDITO SOLICITADO ($)</label>
+                        <input type="number" id="monto" name="monto" step="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="comision">COMISIÓN POR APERTURA ($)</label>
+                        <input type="number" id="comision" name="comision" step="100" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tasa">TASA DE INTERÉS ANUAL ORDINARIA (%)</label>
+                        <select id="tasa" name="tasa">
+                            <option value="" selected disabled>-- Seleccione una tasa de interés --</option>
+                            <option value="18.0">18.00% - Tasa Preferencial</option>
+                            <option value="21.5">21.50% - Tasa Estándar</option>
+                            <option value="25.0">25.00% - Tasa Regular</option>
+                            <option value="28.5">28.50% - Tasa Media</option>
+                            <option value="32.0">32.00% - Tasa Convencional</option>
+                            <option value="34.0">34.00% - Tasa Ordinaria Base</option>
+                            <option value="36.5">36.50% - Tasa con Riesgo Moderado</option>
+                            <option value="39.0">39.00% - Tasa Estándar Superior</option>
+                            <option value="42.0">42.00% - Tasa de Mercado</option>
+                            <option value="45.5">45.50% - Tasa Referencia</option>
+                            <option value="48.0">48.00% - Tasa Máxima Ordinaria</option>
+                            <option value="52.0">52.00% - Tasa con Comisión Adicional</option>
+                            <option value="58.0">58.00% - Tasa No Aprobada</option>
+                            <option value="65.0">65.00% - Tasa Crédito Especial</option>
+                            <option value="72.0">72.00% - Tasa Crédito Rápido</option>
+                            <option value="84.0">84.00% - Tasa Tope Regulatorio</option>
+                            <option value="99.9">99.90% - Tasa de Referencia Máxima</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="plazo">PLAZO DEL FINANCIAMIENTO (MESES)</label>
+                        <select id="plazo" name="plazo">
+                            <option value="" selected disabled>-- Seleccione un plazo --</option>
+                            <option value="6">6 meses (0.5 años)</option>
+                            <option value="12">12 meses (1 año)</option>
+                            <option value="18">18 meses (1.5 años)</option>
+                            <option value="24">24 meses (2 años)</option>
+                            <option value="30">30 meses (2.5 años)</option>
+                            <option value="36">36 meses (3 años)</option>
+                            <option value="42">42 meses (3.5 años)</option>
+                            <option value="48">48 meses (4 años)</option>
+                            <option value="54">54 meses (4.5 años)</option>
+                            <option value="60">60 meses (5 años)</option>
+                            <option value="72">72 meses (6 años)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cat">CAT / COSTO ANUAL TOTAL (%)</label>
+                        <input type="text" id="cat" name="cat" readonly disabled holder="Se calculplacea automáticamente">
+                        <small class="helper-text">Se calcula automáticamente con base en los parámetros seleccionados</small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="btn-calcular" class="btn-primary">CALCULAR</button>
+                    <button type="button" id="btn-limpiar" class="btn-secondary">LIMPIAR FORMULARIO</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Seccion de Resultados y Estadisticas -->
+        <div class="results-section" id="results-section" style="display: none;">
+            <div class="section-title">
+                <span class="section-number">02</span>
+                <h2>RESUMEN FINANCIERO DEL CRÉDITO</h2>
+            </div>
+
+            <div class="stats-grid" id="stats-grid">
+                <!-- Los datos se llenan dinamicamente con JS -->
+            </div>
+        </div>
+
+        <!-- Seccion de Tabla de Amortizacion -->
+        <div class="amortization-section" id="amortization-section" style="display: none;">
+            <div class="section-title">
+                <span class="section-number">03</span>
+                <h2>TABLA DE AMORTIZACIÓN</h2>
+                <button id="btn-imprimir" class="btn-print">IMPRIMIR TABLA COMPLETA</button>
+            </div>
+            
+            <div class="table-wrapper">
+                <table id="tabla-amortizacion" class="amortization-table">
+                    <thead>
+                        <tr>
+                            <th>No. PAGO</th>
+                            <th>FECHA</th>
+                            <th>SALDO INSOLUTO</th>
+                            <th>AMORTIZACIÓN A CAPITAL</th>
+                            <th>INTERÉS DEL PERIODO</th>
+                            <th>IVA (16%)</th>
+                            <th>PAGO MENSUAL TOTAL</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-body">
+                        <!-- Datos dinamicos -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
